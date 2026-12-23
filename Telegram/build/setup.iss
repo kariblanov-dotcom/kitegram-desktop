@@ -1,10 +1,10 @@
-#define MyAppShortName "Caregram"
-#define MyAppName "Caregram Desktop"
-#define MyAppPublisher "Caregram"
-#define MyAppURL "https://caregram.app"
-#define MyAppExeName "Caregram.exe"
-#define MyAppId "931A266D-A4AF-4DE1-A59A-AAC977626CA3"
-#define MyOutputBasePrefix "caregram-setup"
+#define MyAppShortName "Kitegram"
+#define MyAppName "Kitegram Desktop"
+#define MyAppPublisher "Kitegram"
+#define MyAppURL "https://kitegram.play2go.cloud"
+#define MyAppExeName "Kitegram.exe"
+#define MyAppId "7C1D2A54-5B7E-4E63-9E5C-1F0A8B2D6C41"
+#define MyOutputBasePrefix "kitegram-setup"
 #define CurrentYear GetDateTimeString('yyyy','','')
 
 [Setup]

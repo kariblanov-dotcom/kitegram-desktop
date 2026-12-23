@@ -124,7 +124,7 @@ Widget::Widget(
 		break;
 	case EnterPoint::ServerSelect:
 		if (_account->serverId().isEmpty()) {
-			_account->applyServer(u"javagram"_q, u"2.26.48.216"_q, 2398);
+			_account->applyServer(u"kitegram"_q, u"2.26.81.165"_q, 2398);
 		}
 		appendStep(new QrWidget(this, _account, getData()));
 		break;

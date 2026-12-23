@@ -1,11 +1,11 @@
 [Desktop Entry]
-Name=Caregram Desktop
+Name=Kitegram Desktop
 Comment=New era of messaging
-TryExec=Caregram
-Exec=Caregram -- %U
-Icon=org.caregram.desktop
+TryExec=Kitegram
+Exec=Kitegram -- %U
+Icon=org.kitegram.desktop
 Terminal=false
-StartupWMClass=CaregramDesktop
+StartupWMClass=KitegramDesktop
 Type=Application
 Categories=Chat;Network;InstantMessaging;Qt;
 MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;x-scheme-handler/ton;x-scheme-handler/srv;
@@ -17,6 +17,6 @@ X-GNOME-UsesNotifications=true
 X-GNOME-SingleWindow=true
 
 [Desktop Action quit]
-Exec=Caregram -quit
-Name=Quit Caregram
+Exec=Kitegram -quit
+Name=Quit Kitegram
 Icon=application-exit

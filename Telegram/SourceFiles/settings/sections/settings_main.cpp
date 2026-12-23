@@ -38,6 +38,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "info/stories/info_stories_widget.h"
 #include "lang/lang_cloud_manager.h"
 #include "lang/lang_instance.h"
+#include "kitegram/kitegram_snow.h"
 #include "lang/lang_keys.h"
 #include "lottie/lottie_icon.h"
 #include "menu/menu_checked_action.h"
@@ -471,6 +472,23 @@ void BuildSectionButtons(SectionBuilder &builder) {
 			Guard = LanguageBox::Show(controller);
 		},
 		.keywords = { u"translate"_q, u"localization"_q, u"language"_q },
+	});
+
+	// Kitegram: enable or disable the snowflakes on the profile header.
+	builder.addButton({
+		.id = u"main/snow"_q,
+		.title = rpl::single(rpl::empty) | rpl::then(
+			KiteGram::Snow::changes()
+		) | rpl::map([] {
+			return KiteGram::Snow::enabled()
+				? u"Выключить снег"_q
+				: u"Включить снег"_q;
+		}),
+		.icon = { &st::menuIconEmoji },
+		.onClick = [=] {
+			KiteGram::Snow::setEnabled(!KiteGram::Snow::enabled());
+		},
+		.keywords = { u"snow"_q, u"снег"_q, u"снежинки"_q },
 	});
 }
 

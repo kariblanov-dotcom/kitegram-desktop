@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component type="desktop">
-    <id>org.caregram.desktop</id>
+    <id>org.kitegram.desktop</id>
     <metadata_license>CC0-1.0</metadata_license>
     <project_license>GPL-3.0</project_license>
-    <name>Caregram</name>
+    <name>Kitegram</name>
     <summary>New era of messaging</summary>
     <description>
-        <p>Caregram is a Telegram Desktop fork that lets you sign in to more than one server from a single application.</p>
+        <p>Kitegram is a Telegram Desktop fork that lets you sign in to more than one server from a single application.</p>
         <p>Choose a server when you add an account: the official Telegram network, or any self-hosted MTProto backend you point the client at. Each account keeps its own server binding, its own session identity and its own local state.</p>
-        <p>Caregram is a fork of Telegram Desktop and is not affiliated with Telegram FZ-LLC. Telegram itself remains a separate project with its own clients and its own releases.</p>
+        <p>Kitegram is a fork of Telegram Desktop and is not affiliated with Telegram FZ-LLC. Telegram itself remains a separate project with its own clients and its own releases.</p>
     </description>
     <categories>
         <category>Network</category>
         <category>InstantMessaging</category>
     </categories>
-    <developer id="org.caregram"><name>Caregram</name></developer>
-    <url type="homepage">https://caregram.app</url>
-    <url type="bugtracker">https://caregram.app/issues</url>
-    <url type="vcs-browser">https://caregram.app</url>
-    <url type="contribute">https://caregram.app/blob/dev/.github/CONTRIBUTING.md</url>
+    <developer id="org.caregram"><name>Kitegram</name></developer>
+    <url type="homepage">https://kitegram.play2go.cloud</url>
+    <url type="bugtracker">https://kitegram.play2go.cloud/issues</url>
+    <url type="vcs-browser">https://kitegram.play2go.cloud</url>
+    <url type="contribute">https://kitegram.play2go.cloud/blob/dev/.github/CONTRIBUTING.md</url>
     <branding>
-        <color type="primary" scheme_preference="light">#9B51E0</color>
-        <color type="primary" scheme_preference="dark">#9B51E0</color>
+        <color type="primary" scheme_preference="light">#3390EC</color>
+        <color type="primary" scheme_preference="dark">#3390EC</color>
     </branding>
     <keywords>
         <keyword>telegram</keyword>
@@ -73,10 +73,10 @@
         <content_attribute id="money-gambling">none</content_attribute>
         <content_attribute id="money-advertising">moderate</content_attribute>
     </content_rating>
-    <launchable type="desktop-id">org.caregram.desktop.desktop</launchable>
+    <launchable type="desktop-id">org.kitegram.desktop.desktop</launchable>
     <provides>
-        <binary>Caregram</binary>
-        <dbus type="session">org.caregram.desktop</dbus>
+        <binary>Kitegram</binary>
+        <dbus type="session">org.kitegram.desktop</dbus>
         <mediatype>x-scheme-handler/tg</mediatype>
         <mediatype>x-scheme-handler/tonsite</mediatype>
         <mediatype>x-scheme-handler/ton</mediatype>

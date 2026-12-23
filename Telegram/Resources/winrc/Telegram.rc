@@ -60,11 +60,11 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "Caregram"
-            VALUE "FileDescription", "Caregram Desktop"
+            VALUE "CompanyName", "Kitegram"
+            VALUE "FileDescription", "Kitegram Desktop"
             VALUE "FileVersion", "7.4.4.0"
             VALUE "LegalCopyright", "Copyright (C) 2014-2026"
-            VALUE "ProductName", "Caregram Desktop"
+            VALUE "ProductName", "Kitegram Desktop"
             VALUE "ProductVersion", "7.4.4.0"
         END
     END

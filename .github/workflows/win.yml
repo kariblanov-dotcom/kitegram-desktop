@@ -202,7 +202,7 @@ jobs:
       - name: Read configuration matrix.
         shell: bash
         run: |
-          ARTIFACT_NAME="Caregram windows"
+          ARTIFACT_NAME="Kitegram windows"
 
           ARCH=""
           if [ -n "${{ matrix.arch }}" ]; then
@@ -329,9 +329,9 @@ jobs:
         if: (env.UPLOAD_ARTIFACT == 'true') || (github.ref == 'refs/heads/nightly')
         run: |
           set OUT=%TBUILD%\%REPO_NAME%\out\Release
-          if not exist %OUT%\Caregram.exe set OUT=%TBUILD%\%REPO_NAME%\out
+          if not exist %OUT%\Kitegram.exe set OUT=%TBUILD%\%REPO_NAME%\out
           mkdir artifact
-          move %OUT%\Caregram.exe artifact/
+          move %OUT%\Kitegram.exe artifact/
           move %OUT%\Updater.exe artifact/
       - uses: actions/upload-artifact@v7
         name: Upload artifact.

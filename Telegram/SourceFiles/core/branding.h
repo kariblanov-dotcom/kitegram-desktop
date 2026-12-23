@@ -1,6 +1,6 @@
 /*
-This file is part of Caregram Desktop,
-a Telegram Desktop fork for the Caregram multi-server client.
+This file is part of Kitegram Desktop,
+a Telegram Desktop fork for the Kitegram multi-server client.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -13,29 +13,29 @@ namespace Branding {
 
 // The name of the product. The full name is used where the application
 // is named in prose, the short name where little space is available.
-constexpr auto AppName = "Caregram Desktop"_cs;
-constexpr auto ShortAppName = "Caregram"_cs;
+constexpr auto AppName = "Kitegram Desktop"_cs;
+constexpr auto ShortAppName = "Kitegram"_cs;
 
 // The Qt application name and the company the product is published as.
-constexpr auto ApplicationName = "CaregramDesktop"_cs;
-constexpr auto CompanyName = "Caregram"_cs;
+constexpr auto ApplicationName = "KitegramDesktop"_cs;
+constexpr auto CompanyName = "Kitegram"_cs;
 
 // The identity of the installed application: the desktop entry, the
 // D-Bus service and the AppStream metadata all use it.
-constexpr auto BundleIdentifier = "org.caregram.desktop"_cs;
-constexpr auto MacOSBundleIdentifier = "com.caregram.Caregram"_cs;
+constexpr auto BundleIdentifier = "org.kitegram.desktop"_cs;
+constexpr auto MacOSBundleIdentifier = "com.kitegram.Kitegram"_cs;
 
 // The executable, and the macOS bundle built around it.
-constexpr auto OutputName = "Caregram"_cs;
+constexpr auto OutputName = "Kitegram"_cs;
 
 // The custom URL scheme the application answers to.
 constexpr auto UrlScheme = "srv"_cs;
 
 // Where the project lives.
-constexpr auto Homepage = "https://caregram.app"_cs;
+constexpr auto Homepage = "https://kitegram.play2go.cloud"_cs;
 
 // The domain the client fetches the server list and the update
 // manifest from.
-constexpr auto RemoteDomain = "https://caregram.app"_cs;
+constexpr auto RemoteDomain = "https://kitegram.play2go.cloud"_cs;
 
 } // namespace Branding

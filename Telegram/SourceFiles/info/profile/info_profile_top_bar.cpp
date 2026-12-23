@@ -59,6 +59,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "info/userpic/info_userpic_emoji_builder_common.h"
 #include "info/userpic/info_userpic_emoji_builder_common.h"
 #include "info/userpic/info_userpic_emoji_builder_menu_item.h"
+#include "kitegram/kitegram_snow.h"
 #include "lang/lang_keys.h"
 #include "lottie/lottie_animation.h"
 #include "lottie/lottie_multi_player.h"
@@ -4021,7 +4022,22 @@ void TopBar::setupSnowfall() {
 			strong->tickSnowfall();
 		}
 	});
-	_snowTimer->start();
+	// Kitegram: snowfall can be switched off in Settings.
+	const auto sync = [weak = base::make_weak(this)] {
+		if (const auto strong = weak.get()) {
+			if (KiteGram::Snow::enabled()) {
+				if (!strong->_snowTimer->isActive()) {
+					strong->_snowTimer->start();
+				}
+			} else if (strong->_snowTimer->isActive()) {
+				strong->_snowTimer->stop();
+			}
+			strong->update();
+		}
+	};
+	sync();
+	KiteGram::Snow::changes(
+	) | rpl::on_next(sync, lifetime());
 }
 
 void TopBar::tickSnowfall() {
@@ -4039,7 +4055,7 @@ void TopBar::tickSnowfall() {
 }
 
 void TopBar::paintSnowfall(QPainter &p, const QRect &clip) {
-	if (_snowflakes.empty() || clip.isEmpty()) {
+	if (_snowflakes.empty() || clip.isEmpty() || !KiteGram::Snow::enabled()) {
 		return;
 	}
 	p.save();

@@ -1,16 +1,16 @@
-AppName               Caregram Desktop
-ShortAppName          Caregram
-ApplicationName       CaregramDesktop
-CompanyName           Caregram
-BundleIdentifier      org.caregram.desktop
-MacOSBundleIdentifier com.caregram.Caregram
-AppXIdentityName      Caregram.CaregramDesktop
-AppXStartupTaskId     CaregramStartupTask
-OutputName            Caregram
-OutputBasePrefix      caregram-setup
+AppName               Kitegram Desktop
+ShortAppName          Kitegram
+ApplicationName       KitegramDesktop
+CompanyName           Kitegram
+BundleIdentifier      org.kitegram.desktop
+MacOSBundleIdentifier com.kitegram.Kitegram
+AppXIdentityName      Kitegram.KitegramDesktop
+AppXStartupTaskId     KitegramStartupTask
+OutputName            Kitegram
+OutputBasePrefix      kitegram-setup
 UrlScheme             srv
-AppId                 931A266D-A4AF-4DE1-A59A-AAC977626CA3
-Description           Caregram Desktop messenger
-Homepage              https://caregram.app
-RemoteDomain          https://caregram.app
-BrandColor            9B51E0
+AppId                 7C1D2A54-5B7E-4E63-9E5C-1F0A8B2D6C41
+Description           Kitegram Desktop messenger
+Homepage              https://kitegram.play2go.cloud
+RemoteDomain          https://kitegram.play2go.cloud
+BrandColor            3390EC
