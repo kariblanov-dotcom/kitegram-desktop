@@ -2083,6 +2083,7 @@ win_mac:
     cd wallet-engine
     git checkout """ + walletEngineRevision + """
     git apply ../patches/wallet-engine.patch
+    python -c "import pathlib; p = pathlib.Path('Cargo.toml'); p.write_text(p.read_text(encoding='utf-8').replace('=1.0.229', '=1.0.230'), encoding='utf-8')"
 """)
 
 # Every Rust library is built into one archive. A Rust staticlib carries its
