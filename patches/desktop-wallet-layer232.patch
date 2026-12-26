@@ -676,7 +676,7 @@ index e07ecc1..76bce20 100644
 +	const auto existing = ranges::find_if(stickers, [&](const MTPInputWalletCardSticker &item) {
 +		return qs(item.data().vnft_address()) == address;
 +	});
-+	if (existing != end(stickers)) {
++	if (existing != ranges::end(stickers)) {
 +		stickers.erase(existing);
 +		if (backdrop == address) backdrop.clear();
 +	} else {
