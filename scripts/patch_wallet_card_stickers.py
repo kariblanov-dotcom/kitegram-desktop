@@ -92,11 +92,7 @@ void Session::toggleCardSticker(const QString &address, Fn<void(bool)> done) {
 \t}
 \tauto list = _cardStickerAddresses;
 \tconst auto i = ranges::find(list, address);
-\tconst auto adding = (i == end(list));
-\t// KiteGrams: the newly pinned collectible also becomes the wallet card
-\t// background (bg_nft_address); unpinning clears it.
-\tconst auto background = adding ? address : QString();
-\tif (!adding) {
+\tif (i != end(list)) {
 \t\tlist.erase(i);
 \t} else if (list.size() < 10) {
 \t\tlist.push_back(address);
@@ -116,11 +112,9 @@ void Session::toggleCardSticker(const QString &address, Fn<void(bool)> done) {
 \t\t\tMTP_string(item)));
 \t}
 \t_stateApi.request(MTPwallet_SetCardStickers(
-\t\tMTP_flags(background.isEmpty()
-\t\t\t? 0
-\t\t\t: MTPwallet_SetCardStickers::Flag::f_bg_nft_address),
+\t\tMTP_flags(0),
 \t\tMTP_vector<MTPInputWalletCardSticker>(std::move(stickers)),
-\t\tMTP_string(background)))
+\t\tMTP_string()))
 \t\t.done([=](const MTPwallet_Card &) {
 \t\t\t_cardStickerAddresses = std::move(list);
 \t\t\t_cardStickerUpdates.fire({});

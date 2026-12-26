@@ -791,6 +791,6 @@ diff --git a/Telegram/SourceFiles/wallet/wallet_session.cpp b/Telegram/SourceFil
 +		}, [&](const MTPDwalletTransactionPeerChannel &data) {
 +			setCounterparty(data);
 +		}, [](const MTPDwalletTransactionPeerTelegramGift &) {
++			// Telegram gift transfers have no wallet address.
  		}, [](const MTPDwalletTransactionPeerUnsupported &) {
  			// Nothing is written, because the defaults are the row: a
- 			// Kind::Transfer with no counterparty renders through
