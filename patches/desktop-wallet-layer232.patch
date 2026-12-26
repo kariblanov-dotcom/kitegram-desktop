@@ -756,3 +756,41 @@ index f13d3b6..8b416a9 100644
  	rpl::event_stream<> _cardStickerUpdates;
  	std::vector<Gram::NftItem> _collectibles;
  	rpl::event_stream<> _collectiblesUpdates;
+diff --git a/Telegram/SourceFiles/export/data/export_data_types.cpp b/Telegram/SourceFiles/export/data/export_data_types.cpp
+--- a/Telegram/SourceFiles/export/data/export_data_types.cpp
++++ b/Telegram/SourceFiles/export/data/export_data_types.cpp
+@@ -2813,6 +2813,8 @@
+ 			.accepted = data.is_accepted(),
+ 			.declined = data.is_declined(),
+ 		};
++	}, [](const MTPDmessageActionNoPaidMessagesTokenUsed &data) {
++		// Nothing is exported for this service action.
+ 	}, [](const MTPDmessageActionEmpty &data) {});
+ 	return result;
+ }
+diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
+--- a/Telegram/SourceFiles/history/history_item.cpp
++++ b/Telegram/SourceFiles/history/history_item.cpp
+@@ -8033,7 +8033,8 @@
+ 		prepareChangeCommunity,
+ 		prepareGramTransfer,
+ 		prepareTonConnectRequest,
++		PrepareErrorText<MTPDmessageActionNoPaidMessagesTokenUsed>,
+ 		PrepareErrorText<MTPDmessageActionEmpty>));
+ 
+ 	processAction(action);
+ }
+diff --git a/Telegram/SourceFiles/wallet/wallet_session.cpp b/Telegram/SourceFiles/wallet/wallet_session.cpp
+--- a/Telegram/SourceFiles/wallet/wallet_session.cpp
++++ b/Telegram/SourceFiles/wallet/wallet_session.cpp
+@@ -1928,6 +1928,10 @@
+ 			if (!provider.isEmpty() && !result.counterparty.isEmpty()) {
+ 				result.kind = TransferItem::Kind::Onramp;
+ 				result.provider = provider;
+ 			}
++		}, [&](const MTPDwalletTransactionPeerChannel &data) {
++			setCounterparty(data);
++		}, [](const MTPDwalletTransactionPeerTelegramGift &) {
+ 		}, [](const MTPDwalletTransactionPeerUnsupported &) {
+ 			// Nothing is written, because the defaults are the row: a
+ 			// Kind::Transfer with no counterparty renders through
