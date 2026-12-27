@@ -169,7 +169,7 @@ jobs:
           set -euo pipefail
           SRC="$GITHUB_WORKSPACE/TBuild/$REPO_NAME"
           python scripts/patch_snowfall.py "$SRC"
-          grep -q 'new KiteSnowfall(bodyWidget())' \
+          grep -q 'new KiteSnowfall(this)' \
             "$SRC/Telegram/SourceFiles/mainwindow.cpp"
           grep -q 'void raiseSnowfall();' \
             "$SRC/Telegram/SourceFiles/mainwindow.h"
@@ -606,7 +606,7 @@ jobs:
           set -euo pipefail
           SRC="$GITHUB_WORKSPACE/TBuild/$REPO_NAME"
           python scripts/patch_snowfall.py "$SRC"
-          grep -q 'new KiteSnowfall(bodyWidget())' \
+          grep -q 'new KiteSnowfall(this)' \
             "$SRC/Telegram/SourceFiles/mainwindow.cpp"
           grep -q 'void raiseSnowfall();' \
             "$SRC/Telegram/SourceFiles/mainwindow.h"
