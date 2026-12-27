@@ -223,6 +223,15 @@ jobs:
           python scripts/apply_desktop_wallet.py "$SRC" "$PATCH"
           grep -q 'LAYER 232' "$SRC/Telegram/SourceFiles/mtproto/scheme/api.tl"
 
+      - name: Show Gram card in profile.
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/TBuild/$REPO_NAME"
+          python scripts/patch_profile_gram_card.py "$SRC"
+          grep -q 'KiteGrams: profile Gram card' \
+            "$SRC/Telegram/SourceFiles/info/profile/info_profile_actions.cpp"
+
       - name: Use the KiteGrams server RSA key.
         shell: bash
         run: |
@@ -659,6 +668,15 @@ jobs:
           PATCH="$GITHUB_WORKSPACE/patches/desktop-wallet-layer232.patch"
           python scripts/apply_desktop_wallet.py "$SRC" "$PATCH"
           grep -q 'LAYER 232' "$SRC/Telegram/SourceFiles/mtproto/scheme/api.tl"
+
+      - name: Show Gram card in profile.
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/TBuild/$REPO_NAME"
+          python scripts/patch_profile_gram_card.py "$SRC"
+          grep -q 'KiteGrams: profile Gram card' \
+            "$SRC/Telegram/SourceFiles/info/profile/info_profile_actions.cpp"
 
       - name: Use the KiteGrams server RSA key.
         shell: bash
