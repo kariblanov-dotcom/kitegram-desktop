@@ -27,22 +27,39 @@ INCLUDES_NEW = """#include <QtGui/QWindow>
 #include <QtCore/QRect>
 #include <QtCore/QTimerEvent>
 #include <QtGui/QColor>
+#include <QtGui/QGuiApplication>
 #include <QtGui/QPaintEvent>
 #include <QtGui/QPainter>
 #include <QtGui/QPainterPath>
 #include <QtGui/QPen>
 #include <QtGui/QRegion>
 #include <QtGui/QResizeEvent>
+#include <QtGui/QScreen>
 #include <cmath>
 #include <random>
 #include <vector>
 """
 
-SNOW_CLASS = r'''// KiteGrams: a gentle snowfall over the whole window. The overlay is a plain
-// QWidget child, so it needs no Q_OBJECT/moc and no CMake source entries.
+SNOW_CLASS = r'''// KiteGrams: a gentle snowfall over the entire screen while KiteGrams runs.
+// The overlay is a frameless, click-through, always-on-top transparent window
+// spanning all connected monitors; it needs no Q_OBJECT/moc or CMake sources.
 namespace {
 
 constexpr auto kKiteSnowFrameMs = 40;
+
+QRect KiteVirtualDesktop() {
+	auto rect = QRect();
+	const auto screens = QGuiApplication::screens();
+	for (const auto *screen : screens) {
+		if (screen) {
+			rect = rect.united(screen->geometry());
+		}
+	}
+	if (rect.isEmpty()) {
+		rect = QRect(0, 0, 1920, 1080);
+	}
+	return rect;
+}
 
 QPainterPath KiteSnowflakePath() {
 	auto path = QPainterPath();
@@ -67,11 +84,14 @@ QPainterPath KiteSnowflakePath() {
 class KiteSnowfall final : public QWidget {
 public:
 	explicit KiteSnowfall(QWidget *parent)
-	: QWidget(parent)
+	: QWidget(parent, Qt::Window | Qt::FramelessWindowHint
+		| Qt::WindowStaysOnTopHint | Qt::Tool)
 	, _path(KiteSnowflakePath()) {
-		setAttribute(Qt::WA_TransparentForMouseEvents, true);
+		setAttribute(Qt::WA_TranslucentBackground, true);
 		setAttribute(Qt::WA_NoSystemBackground, true);
+		setAttribute(Qt::WA_TransparentForMouseEvents, true);
 		setFocusPolicy(Qt::NoFocus);
+		setGeometry(KiteVirtualDesktop());
 		_clock.start();
 		startTimer(kKiteSnowFrameMs);
 	}
@@ -79,19 +99,28 @@ public:
 protected:
 	void timerEvent(QTimerEvent*) override {
 		const auto &settings = KiteSnowSettings::Current();
-        if (isHidden() == settings.enabled) {
-            setVisible(settings.enabled);
-            _clock.restart();
-        }
-        if (!settings.enabled || (window() && window()->isMinimized())) {
+		const auto parent = parentWidget();
+		const auto windowVisible = parent && !parent->isHidden() && !parent->isMinimized();
+		const auto shouldShow = settings.enabled && windowVisible;
+		if (isHidden() == shouldShow) {
+			setVisible(shouldShow);
+			_clock.restart();
+		}
+		if (!shouldShow) {
 			_clock.restart();
 			return;
 		}
+		const auto desktop = KiteVirtualDesktop();
+		if (desktop != geometry()) {
+			setGeometry(desktop);
+			KiteResetFlakes();
+			update();
+		}
 		if (_dense != settings.dense) {
-            KiteResetFlakes();
-        }
-        const auto dt = std::min(_clock.restart() / 1000., 0.08)
-            * (settings.slow ? 0.55 : 1.);
+			KiteResetFlakes();
+		}
+		const auto dt = std::min(_clock.restart() / 1000., 0.08)
+			* (settings.slow ? 0.55 : 1.);
 		_elapsed += dt;
 		auto dirty = QRegion();
 		for (auto &flake : _flakes) {
@@ -203,9 +232,9 @@ CLASS_ANCHOR = "} // namespace\n\nconst char kOptionAutoScrollInactiveChat[]"
 CTOR_OLD = "\tsetAttribute(Qt::WA_OpaquePaintEvent);\n}\n\nvoid MainWindow::initHook()"
 CTOR_NEW = """\tsetAttribute(Qt::WA_OpaquePaintEvent);
 
-\t// KiteGrams: snowflakes sit above all body children (chats, login, layers).
-\t_snowfall = new KiteSnowfall(bodyWidget());
-\t_snowfall->setGeometry(bodyWidget()->rect());
+\t// KiteGrams: snowflakes cover the whole screen while the app is visible.
+\t_snowfall = new KiteSnowfall(this);
+\t_snowfall->setGeometry(KiteVirtualDesktop());
 \t_snowfall->setVisible(KiteSnowSettings::Current().enabled);
 \traiseSnowfall();
 }
@@ -279,7 +308,7 @@ GEOMETRY_OLD = """\tif (_testingThemeWarning) _testingThemeWarning->setGeometry(
 GEOMETRY_NEW = """\tif (_testingThemeWarning) _testingThemeWarning->setGeometry(body);
 
 \tif (_snowfall) {
-\t\t_snowfall->setGeometry(body);
+\t\t_snowfall->setGeometry(KiteVirtualDesktop());
 \t\traiseSnowfall();
 \t}
 \tif (_main) _main->checkMainSectionToLayer();
@@ -289,7 +318,7 @@ HEADER_METHOD_OLD = "\tvoid raiseMediaPreview();\n"
 HEADER_METHOD_NEW = "\tvoid raiseMediaPreview();\n\tvoid raiseSnowfall();\n"
 
 HEADER_MEMBER_OLD = "\tQPoint _lastMousePosition;\n"
-HEADER_MEMBER_NEW = "\tQPoint _lastMousePosition;\n\n\t// KiteGrams: falling snowflakes, owned by bodyWidget().\n\tQWidget *_snowfall = nullptr;\n"
+HEADER_MEMBER_NEW = "\tQPoint _lastMousePosition;\n\n\t// KiteGrams: full-screen falling snowflakes overlay.\n\tQWidget *_snowfall = nullptr;\n"
 
 CPP_PATCHES = [
     ("includes", INCLUDES_OLD, INCLUDES_NEW),
@@ -358,7 +387,7 @@ def main():
         return 1
     checks = {
         header: ["raiseSnowfall", "QWidget *_snowfall"],
-        source: ["KiteSnowfall", "raiseSnowfall", "new KiteSnowfall(bodyWidget())"],
+        source: ["KiteSnowfall", "raiseSnowfall", "KiteVirtualDesktop", "new KiteSnowfall(this)"],
     }
     for path, markers in checks.items():
         text = read(path)
