@@ -131,6 +131,12 @@ protected:
 			p.translate(flake.x, flake.y);
 			p.rotate(flake.angle);
 			p.scale(flake.size, flake.size);
+			// Faint dark halo keeps white flakes visible on light themes.
+			auto halo = QPen(QColor(40, 60, 90, int(flake.alpha * 90)));
+			halo.setWidthF(0.26);
+			halo.setCapStyle(Qt::RoundCap);
+			p.setPen(halo);
+			p.drawPath(_path);
 			auto pen = QPen(QColor(255, 255, 255, int(flake.alpha * 255)));
 			pen.setWidthF(0.16);
 			pen.setCapStyle(Qt::RoundCap);

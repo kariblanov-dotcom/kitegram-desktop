@@ -5,7 +5,7 @@
 namespace KiteSnowSettings {
 
 struct Options {
-    bool enabled = false;
+    bool enabled = true;
     bool dense = false;
     bool slow = false;
 };
@@ -18,7 +18,7 @@ inline Options &Current() {
     static auto value = [] {
         auto settings = Storage();
         return Options{
-            settings.value(QString::fromLatin1("snow/enabled"), false).toBool(),
+            settings.value(QString::fromLatin1("snow/enabled"), true).toBool(),
             settings.value(QString::fromLatin1("snow/dense"), false).toBool(),
             settings.value(QString::fromLatin1("snow/slow"), false).toBool(),
         };
