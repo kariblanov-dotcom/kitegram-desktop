@@ -25,7 +25,7 @@ INCLUDES_NEW = """#include <QtGui/QWindow>
 #include "core/kite_snow_settings.h"
 #include <QtCore/QElapsedTimer>
 #include <QtCore/QRect>
-#include <QtCore/QTimerEvent>
+#include <QtCore/QTimer>
 #include <QtGui/QColor>
 #include <QtGui/QGuiApplication>
 #include <QtGui/QPaintEvent>
@@ -45,7 +45,7 @@ SNOW_CLASS = r'''// KiteGrams: a gentle snowfall over the entire screen while Ki
 // spanning all connected monitors; it needs no Q_OBJECT/moc or CMake sources.
 namespace {
 
-constexpr auto kKiteSnowFrameMs = 40;
+constexpr auto kKiteSnowFrameMs = 83;
 
 QRect KiteVirtualDesktop() {
 	auto rect = QRect();
@@ -93,11 +93,19 @@ public:
 		setFocusPolicy(Qt::NoFocus);
 		setGeometry(KiteVirtualDesktop());
 		_clock.start();
-		startTimer(kKiteSnowFrameMs);
+		_timer = new QTimer(this);
+		_timer->setInterval(kKiteSnowFrameMs);
+		QObject::connect(_timer, &QTimer::timeout, this, [this] { tick(); });
+		QObject::connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
+			_appActive = (state == Qt::ApplicationActive);
+			if (!_appActive) _clock.restart();
+		});
+		_appActive = (QGuiApplication::applicationState() == Qt::ApplicationActive);
+		_timer->start();
 	}
 
 protected:
-	void timerEvent(QTimerEvent*) override {
+	void tick() {
 		const auto &settings = KiteSnowSettings::Current();
 		const auto parent = parentWidget();
 		const auto windowVisible = parent && !parent->isHidden() && !parent->isMinimized();
@@ -110,6 +118,10 @@ protected:
 			_clock.restart();
 			return;
 		}
+		if (!_appActive) {
+			_clock.restart();
+			return;
+		}
 		const auto desktop = KiteVirtualDesktop();
 		if (desktop != geometry()) {
 			setGeometry(desktop);
@@ -119,7 +131,7 @@ protected:
 		if (_dense != settings.dense) {
 			KiteResetFlakes();
 		}
-		const auto dt = std::min(_clock.restart() / 1000., 0.08)
+		const auto dt = std::min(_clock.restart() / 1000., 0.15)
 			* (settings.slow ? 0.55 : 1.);
 		_elapsed += dt;
 		auto dirty = QRegion();
@@ -160,13 +172,7 @@ protected:
 			p.translate(flake.x, flake.y);
 			p.rotate(flake.angle);
 			p.scale(flake.size, flake.size);
-			// Faint dark halo keeps white flakes visible on light themes.
-			auto halo = QPen(QColor(40, 60, 90, int(flake.alpha * 90)));
-			halo.setWidthF(0.26);
-			halo.setCapStyle(Qt::RoundCap);
-			p.setPen(halo);
-			p.drawPath(_path);
-			auto pen = QPen(QColor(255, 255, 255, int(flake.alpha * 255)));
+			auto pen = QPen(QColor(255, 255, 255, int(flake.alpha * 235)));
 			pen.setWidthF(0.16);
 			pen.setCapStyle(Qt::RoundCap);
 			p.setPen(pen);
@@ -197,7 +203,7 @@ private:
 	void KiteResetFlakes() {
 		_flakes.clear();
 		_dense = KiteSnowSettings::Current().dense;
-        const auto count = qBound(6, (width() * height()) / (_dense ? 16000 : 38000), 76);
+        const auto count = qBound(4, (width() * height()) / (_dense ? 60000 : 120000), 22);
 		auto random = std::mt19937(0x5845524Fu); // XERO
 		auto uniform = std::uniform_real_distribution<double>(0., 1.);
 		_flakes.reserve(count);
@@ -220,6 +226,8 @@ private:
 	std::vector<Flake> _flakes;
 	QPainterPath _path;
 	QElapsedTimer _clock;
+	QTimer *_timer = nullptr;
+	bool _appActive = true;
 	double _elapsed = 0.;
 };
 
